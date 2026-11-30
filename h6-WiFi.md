@@ -70,8 +70,6 @@ Koska VM:ssä ei ollut valmista rockyou-sanalistaa eikä nettiyhteyttä, tein om
 Ajoin mdk4-työkalulla hyökkäyksen: `sudo iwconfig wlan0 channel 11` ja
 `sudo mdk4 wlan0 p -t F0:9F:C2:6A:88:26 -f ~/wifi-list.txt`.
 
-<img width="1902" height="1100" alt="kuva" src="https://github.com/user-attachments/assets/2601e466-e248-4038-b728-fde60ea987f3" />
-
 <img width="1932" height="856" alt="kuva" src="https://github.com/user-attachments/assets/f41610ad-ff3a-408f-8984-e74aab8847fb" />
 
 Vastaukseksi tuli tekstä ja piilotettu ESSID, joka oli tässä tapauksessa wifi-free.
