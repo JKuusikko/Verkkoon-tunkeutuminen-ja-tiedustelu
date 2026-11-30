@@ -37,7 +37,7 @@ Skannaus paljasti kymmeniä harjoitusverkkoja eri salaustyypeillä: avoimia (OPN
 
 <img width="1038" height="512" alt="kuva" src="https://github.com/user-attachments/assets/d8f20430-4514-4048-8755-56c15fc3df4c" />
 
-Ensiksi menin **/root** hakemistoon komennolla `cd root`, sitten komennolla `ls` koitin avata mitä siellä on sisällä, mutta antoi **permission denied**, kokeilin siis `sudo ls` ja pääsin näkemään tiedostoja ja siellä oli **flag.txt tiedosto ja `cat /root/flag.txt` sain flagin sieltä.
+Ensiksi menin **/root** hakemistoon komennolla `cd root`, sitten komennolla `ls` koitin avata mitä siellä on sisällä, mutta antoi **permission denied**, kokeilin siis `sudo ls` ja pääsin näkemään tiedostoja ja siellä oli **flag.txt** tiedosto ja `cat /root/flag.txt` sain flagin sieltä.
 
 ### 01. What is the channel that the wifi-global Access Point is currently using?
 
@@ -84,8 +84,13 @@ Ennen harjoitusta harvemmin olen miettinyt WLAN:in turvallisuutta. Sen verran ti
 
 ## Lähteet
 
+Anthropic. 2026. Claude. Käytetty apuna sanalistan laatimisessa (Recon 04). Keskustelu: 30.11.2026.
+
 Calvo Laorden, R. (r4ulcl). WiFiChallenge Lab. Saatavilla: https://lab.wifichallenge.com. Luettu: 30.11.2026.
 
 Iso-Anttila, L. 2026. WiFi - luentomateriaali. Haaga-Helia ammattikorkeakoulu. Saatavilla: https://hhmoodle.haaga-helia.fi/pluginfile.php/5055846/mod_resource/content/1/01-WIFI.pdf. Luettu: 29.11.2026.
 
 Karvinen, T. 2026. Verkkoon tunkeutuminen ja tiedustelu (tehtävänanto). Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/. Luettu: 30.11.2026.
+
+WiFiChallenge Lab Walkthrough. Luettavissa: https://lab.wifichallenge.com. Luettu: 30.11.2026.
+
