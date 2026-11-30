@@ -31,6 +31,51 @@ Lopuksi skannasin näkyvät WiFi-verkot komennolla `sudo airodump-ng wlan0`:
 
 Skannaus paljasti kymmeniä harjoitusverkkoja eri salaustyypeillä: avoimia (OPN. jossa siis ei salausta), yksi WEP-verkko (vanhentunut), useita WPA2-PSK-verkkoja sekä moderneja WPA3-SAE-verkkoja. WEP-verkossa näkyi jo paljon dataliikennettä.
 
+### Challenget
+
+### 00. What is the contents of the file /root/flag.txt on the VM?
+
+<img width="1038" height="512" alt="kuva" src="https://github.com/user-attachments/assets/d8f20430-4514-4048-8755-56c15fc3df4c" />
+
+Ensiksi menin **/root** hakemistoon komennolla `cd root`, sitten komennolla `ls` koitin avata mitä siellä on sisällä, mutta antoi **permission denied**, kokeilin siis `sudo ls` ja pääsin näkemään tiedostoja ja siellä oli **flag.txt tiedosto ja `cat /root/flag.txt` sain flagin sieltä.
+
+### 01. What is the channel that the wifi-global Access Point is currently using?
+
+Skannasin näkyvät WiFi-verkot komennolla: `sudo airodump-ng --band abg wlan0`
+
+Käytin --band abg -valitsinta, jotta myös 5 GHz -verkot näkyvät. Annoin skannauksen kerätä verkot ja pysäytin sen Ctrl+C:llä.
+
+<img width="1902" height="1100" alt="kuva" src="https://github.com/user-attachments/assets/2601e466-e248-4038-b728-fde60ea987f3" />
+
+Skannauksesta näkyy, että wifi-global (BSSID F0:9F:C2:71:22:17) käyttää kanavaa 44. Se oli oikein.
+
+### 02. What is the MAC of the wifi-IT client?
+
+wifi-IT-verkon kanavan 11 olin jo nähnyt ensimmäisestä skannauksesta. Kohdistin skannauksen tälle kanavalle nähdäkseni verkkoon liittyneet komennolla: `sudo airodump-ng --band abg -c 11 wlan0`:
+
+<img width="1916" height="938" alt="kuva" src="https://github.com/user-attachments/assets/0a81e53c-2cdf-4115-a012-c7f890982d80" />
+
+Skannauksen alaosan STATION-listalta löytyi wifi-IT:n BSSID:hen (F0:9F:C2:1A:CA:25) liittynyt käyttäjä, jonka MAC-osoite oli **10:F9:6F:AC:53:52**.
+
+### 03. What is the probe of 78:C1:A7:BF:72:46?
+
+Edellisen kohdan skannauksessa näkyi myös tämän vastaus eli kun katsoi tarkkaan niin löysi **78:C1:A7:BF:72:46** station sarakkeesta. Sen probe oli **wifi-offices,Jason**, kokeilin sitä, mutta ei toiminut. Kokeilin poistaa Jasonin vastauksesta ja sitten toimi.
+
+## 04. What is the ESSID of the hidden AP (mac F0:9F:C2:6A:88)?
+
+Tämä AP piilottaa nimensä, joten skannauksessa se näkyi muodossa: **<length: 9>** eli nimi on 9 merkkiä. Walkthroughin mukaan tällä AP:lla ei ole asiakkaita, joten nimeä ei voi paljastaa odottamalla, vaan se pitää selvittää brute force menetelmällä eli lähetetään probe-kehyksiä eri nimillä, kunnes AP vastaa oikeaan.
+
+Koska VM:ssä ei ollut valmista rockyou-sanalistaa eikä nettiyhteyttä, tein oman listan yleisistä 4-merkkisistä sanoista wifi- -etuliitteellä tekoälyn avulla, jossa nimi on 9 merkkiä = "wifi-" + 4 merkkiä: `for w in home work test cafe free ...; do echo "wifi-$w"; done > ~/wifi-list.txt`
+
+Ajoin mdk4-työkalulla hyökkäyksen: `sudo iwconfig wlan0 channel 11` ja
+`sudo mdk4 wlan0 p -t F0:9F:C2:6A:88:26 -f ~/wifi-list.txt`.
+
+<img width="1902" height="1100" alt="kuva" src="https://github.com/user-attachments/assets/2601e466-e248-4038-b728-fde60ea987f3" />
+
+<img width="1932" height="856" alt="kuva" src="https://github.com/user-attachments/assets/f41610ad-ff3a-408f-8984-e74aab8847fb" />
+
+Vastaukseksi tuli tekstä ja piilotettu ESSID, joka oli tässä tapauksessa wifi-free.
+
 ## b) Mitä opin ja mikä yllätti
 
 Opin harjoitusta tutustuessa ja sivun materiaalia luettaessa syvemmin, että miten eri salaustasot näkyvät skannauksessa (OPN/WEP/WPA2/WPA3) ja miten helposti verkon suojaustason näkee ulkopuolelta. Suuresti myös yllätti se, että miten WiFi-hyökkäyksiä voi harjoitella täysin virtuaalisesti ilman fyysistä WiFi-korttia esim tässä mac80211_hwsim simuloi adapterit. Myös työkalujen määrä yllätti ja sekä, että miten paljon tietoa verkoista saa pelkällä passiivisella skannauksella (BSSID, kanava, salaus, liikennemäärä) ilman että on edes verkossa.
