@@ -89,4 +89,4 @@ Salaustasot: OPN (ei salausta) < WEP (murrettu) < WPA2-PSK < WPA3-SAE.
 
 Karvinen, T. 2026. Verkkoon tunkeutuminen ja tiedustelu (tehtävänanto). Luettavissa: https://terokarvinen.com/verkkoon-tunkeutuminen-ja-tiedustelu/. Luettu: 7.12.2026.
 
-Kuusikko, J. 2026. Verkkoon tunkeutuminen ja tiedustelu. (tehtävät). Luettavisa: 
+Kuusikko, J. 2026. Verkkoon tunkeutuminen ja tiedustelu. (tehtävät). Luettavisa: https://github.com/JKuusikko/Verkkoon-tunkeutuminen-ja-tiedustelu/tree/main. Luettu 7.12.2026.
